@@ -2,43 +2,48 @@
 
 A short account of what I changed and why, to go with the concept.
 
+## The brief I set myself
+
+Befiqrr's business runs through its app. The website's job is to get people to download it, and to give them a reason to trust a distributor they have never met. The current site has useful tools, but they sit below a generic hero and a wall of features. So the rule for this redesign was: keep the brand exactly as it is (logo, greens, Nunito Sans, DM Sans, Oxygen on buttons) and change only the layout, the words and the interactions.
+
 ## What the current site gets wrong
 
-- **No reason to choose Befiqrr.** "Investing made simple. Plan better. Stay Befiqr." could belong to any fund platform. Groww and Zerodha already make investing simple and cheap. What they can't offer is a person who knows your goals, and the site never says that.
-- **Too many first actions.** The first screen offers Start SIP, Distributor login and Client login, and loans against mutual funds come second. A first-time investor and a sub-distributor are fighting for the same screen.
-- **The best offer is buried.** The free portfolio review is the lowest-risk way to start a relationship with someone who already invests, and it sits two-thirds of the way down.
+- **The useful part is hidden.** The calculators are the most helpful thing on the site, and they are several scrolls down.
+- **No clear next step.** Start SIP, Distributor login and Client login compete in the first screen, and the app is mentioned without a reason to get it.
 - **Weak proof.** Two generic testimonials do little in a category where people worry about being sold to. The real trust signals (AMFI registration, an office in Jayanagar, a grievance process) appear only as small badges.
-- **Craft.** It's built on a site builder: 17 `h3`s and no `h2`s, 32 images without alt text, emoji as icons, testimonials and feature cards rendered as images, text that fades in late on phones, 20 tap targets under 32px, and a WhatsApp link that's missing its country code.
+- **Craft.** It's built on a site builder: 17 `h3`s and no `h2`s, 32 images without alt text, emoji as icons, testimonials rendered as images, text that fades in late on phones, and small tap targets.
 
 ## Decisions
 
-**1. Position on the name.** *Befiqr* means "free of worry", and that's a stronger promise than "simple". The headline, "Invest with a plan. Then stop worrying about it.", says what you do and what you get. A dark band then spells the word out in Devanagari, which gives the brand a moment no competitor can copy.
+**1. Open with a question, not a slogan.** The first screen asks "What do you want to figure out today?" and lists seven real questions people ask about money, in their own words. Picking one opens the tool right there. The visitor gets something useful before being asked for anything.
 
-**2. One primary action: the free portfolio review.** Most of the people who find a distributor already have SIPs on some app. A free review costs them nothing, gives Befiqrr a real conversation, and leads naturally to consolidation. "Start a SIP" stays as a secondary text link for people who are ready. Distributor content moves to the footer, and Client login sits quietly in the nav.
+**2. Every answer hands over to the app.** Each result ends with one line tied to that answer ("Start this ₹10,000 SIP in the app in under two minutes") and the store buttons. The tools earn the download instead of standing next to it.
 
-**3. Lead with the visitor's situation, not a feature grid.** "Where you're starting from" names three real situations in the visitor's own words (a pile of SIPs on an app, savings sitting in the bank, a big goal) and sends each to the right next step. It replaces the six-icon fund-category grid, which explains products before anyone has asked.
+**3. One idea per tool screen.** Inputs on one side; on the other a single large figure, one plain sentence that explains it, and one visual. The figure rolls to its new value as you drag, so cause and effect are easy to see.
 
-**4. Transparency as proof.** I didn't invent testimonials or numbers. "Who you're dealing with" lists the registered entity, ARN, EUIN, office address, hours, the grievance email with its 7-day promise, and how distributors are paid. For an MFD, saying plainly that fund houses pay a commission on regular plans is the most credible thing on the page. *(Confirm the exact wording with Befiqrr before going live.)*
+**4. Show the app, don't describe it.** A scroll-driven tour: on desktop the phone stays in place while five steps scroll past and the screen follows (sign in, goals, a SIP, the portfolio, a loan). On phones you swipe the phone itself. The screens mirror what the visitor just did in the tools, so the app feels like the same desk, with their real money in it.
 
-**5. Compliance built into the copy.** No return promises anywhere. The calculators call 12% "an illustration, not a forecast" and say returns can be negative. The AMFI risk line appears on every page, the loan offer keeps its lender-approval caveat, and the copy says "suggests funds", never "advises", to stay inside what a distributor may do.
+**5. Sales sections stay, in order of intent.** Download, then loans against funds (with a button that opens the loan tool), then the free portfolio review for people who already invest, then the trust details. On phones a single "Get the Befiqrr app" bar appears once the tools are behind you, and steps aside at the download section so the same button is never on screen twice.
 
-**6. Evolve the brand rather than replace it.** It keeps the name, the rising-bars idea in the mark and a green family, but moves from bright #0BC227 to a deep forest green with warm paper neutrals: calmer and more trustworthy for money. The bright green survives as the signal colour on dark surfaces. DM Sans stays for UI continuity, paired with Newsreader, a serif for headlines that feels human and considered next to the all-sans fintech apps.
+**6. Transparency as proof.** No invented testimonials or numbers. "Who you're dealing with" lists the registered entity, ARN, EUIN, office, hours, the grievance email with its 7-day promise, and how distributors are paid.
 
-**7. Show the product's thinking.** The hero phone is an HTML stand-in for a Flutter screen: a goal card with a progress ring and a segmented control you can tap through (with keyboard support). It shows the goal-first model the whole site argues for. As a Flutter build it would be a `CustomPainter` ring, a `SegmentedButton` and an `AnimatedSwitcher`.
-
-**8. Calculators that actually help.** The planner works backwards from a goal (today's cost, inflation, years) to a monthly figure, supports yearly step-ups, and draws an invested-against-value chart. The maths is in one small, testable module (`finance.js`).
+**7. Compliance built into the copy.** No return promises. Every tool says its figures are illustrations at a fixed return, the fund finder names categories rather than schemes, the loan figures keep their lender caveat, and the AMFI risk line appears on every page.
 
 ## Craft and accessibility
 
-- Semantic structure: one `h1` per page, a real heading outline, landmarks, a skip link, `aria-current` in the nav.
-- Accessible tabs (arrow keys, Home and End), a live region for results, a chart with a text description, and form errors linked to their fields that move focus to the first problem.
-- A visible focus ring on everything, buttons and form controls at least 44px tall (footer links at least 24px), body text above 7:1 contrast on paper and small print above 4.5:1, and `prefers-reduced-motion` respected.
-- No images to download apart from the SVG favicon. Fonts come from Google Fonts with the Devanagari face subset to the one word it shows. No frameworks, no tracking.
+- One `h1` per page, a real heading outline, landmarks and a skip link.
+- The questions are accessible tabs (arrow keys, Home and End). Sliders announce their value in words ("₹10,000", "15 years"). The answer is a live region, and charts carry a text description.
+- Bright green (#0BC227) fails contrast as text, so it is used for fills and marks only; text links use Befiqrr's darker #097D2C.
+- Visible focus everywhere, 44px touch targets, and `prefers-reduced-motion` turns off the count-ups, chart drawing, smooth scrolling and reveals.
 - Checked at 390px and 1280px with no sideways scrolling and no console errors.
+
+## In Flutter
+
+The tools and the tour map directly to the app: each tool is a `Form` of `Slider`s feeding a pure Dart function (the same maths as `finance.js`), the rolling figure is a `TweenAnimationBuilder`, the chart a `CustomPainter`, and the tour a `PageView` linked to a step list.
 
 ## What I'd do next with the team
 
-- Real app screenshots and a proper SVG logo.
-- The review flow as a real product: CAS upload with password handling, then a parsed summary.
-- Analytics on the review funnel (start, upload, submit) to test the headline against the current one.
-- Malayalam, Kannada and Hindi versions if the audience is mostly regional.
+- Real app screenshots and an SVG logo.
+- Deep links from each tool's answer into the matching app screen, with the numbers already filled in.
+- Analytics on tool use and store clicks, to see which questions bring downloads.
+- Kannada and Hindi versions if the audience is mostly regional.
