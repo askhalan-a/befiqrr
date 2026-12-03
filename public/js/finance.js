@@ -65,3 +65,39 @@ export function rupeesShort(n) {
   if (n >= 1e5) return `₹${trim(n / 1e5)} L`;
   return rupees(n);
 }
+
+// Corpus needed at retirement to pay today's monthly expense, rising with
+// inflation, from retirement until `lifeTo`. The corpus keeps earning
+// `postPct` a year while it is being drawn down.
+export function retirementCorpus({ age, retireAt, lifeTo = 85, monthlyToday, inflationPct, postPct = 7 }) {
+  const firstMonth = inflate(monthlyToday, inflationPct, retireAt - age);
+  const months = Math.max(0, (lifeTo - retireAt) * 12);
+  const real = Math.pow((1 + postPct / 100) / (1 + inflationPct / 100), 1 / 12) - 1;
+  const corpus = Math.abs(real) < 1e-9
+    ? firstMonth * months
+    : firstMonth * ((1 - Math.pow(1 + real, -months)) / real) * (1 + real);
+  return { corpus, firstMonth, months };
+}
+
+// Systematic withdrawal: take `monthly` out at the start of each month, the
+// rest grows. Returns how many months it lasts (capped) and a yearly path.
+export function swpRun(corpus, monthly, annualPct, capMonths = 600) {
+  const i = monthlyRate(annualPct);
+  let balance = corpus;
+  let months = 0;
+  let withdrawn = 0;
+  const path = [{ year: 0, value: corpus, withdrawn: 0 }];
+  while (months < capMonths) {
+    if (balance < monthly) {
+      withdrawn += Math.max(0, balance);
+      balance = 0;
+      break;
+    }
+    balance = (balance - monthly) * (1 + i);
+    withdrawn += monthly;
+    months += 1;
+    if (months % 12 === 0) path.push({ year: months / 12, value: balance, withdrawn });
+  }
+  if (months % 12 !== 0 || balance === 0) path.push({ year: Math.ceil(months / 12) || 1, value: balance, withdrawn });
+  return { months, lasts: months >= capMonths, balance, withdrawn, path };
+}
