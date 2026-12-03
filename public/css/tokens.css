@@ -1,0 +1,74 @@
+/* Befiqrr concept: design tokens.
+   Greens are a calmer evolution of the live site's #0BC227; signal green is
+   kept for small marks on dark surfaces only, where it passes contrast. */
+
+:root {
+  /* Colour */
+  --forest-950: #0a2a20;
+  --forest-900: #0e3b2e;
+  --forest-700: #145c43;
+  --forest-600: #1a7050;
+  --leaf-500: #2e9a5c;
+  --leaf-200: #cfe8d3;
+  --leaf-100: #e6f2e5;
+  --signal: #4fd16b;
+
+  --paper: #f6f4ee;
+  --paper-deep: #ece8dd;
+  --card: #fffefb;
+  --ink: #14201b;
+  --ink-soft: #46524c;
+  --ink-faint: #5f6863;
+  --line: #d9d4c7;
+  --line-soft: #e7e3d8;
+
+  --danger: #a33a2a;
+
+  /* Type */
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-serif: "Newsreader", "Iowan Old Style", Georgia, serif;
+  --font-deva: "Tiro Devanagari Hindi", "Kohinoor Devanagari", serif;
+
+  --text-xs: 0.8125rem;
+  --text-sm: 0.9375rem;
+  --text-md: 1.0625rem;
+  --text-lg: 1.25rem;
+  --text-xl: clamp(1.5rem, 1.2rem + 1.2vw, 1.875rem);
+  --text-2xl: clamp(1.875rem, 1.4rem + 2vw, 2.75rem);
+  --text-3xl: clamp(2.375rem, 1.6rem + 3.4vw, 4.25rem);
+
+  --leading-tight: 1.08;
+  --leading-snug: 1.3;
+  --leading-body: 1.6;
+
+  /* Space (4px steps, then larger section rhythm) */
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-3: 0.75rem;
+  --s-4: 1rem;
+  --s-5: 1.5rem;
+  --s-6: 2rem;
+  --s-7: 3rem;
+  --s-8: 4rem;
+  --section: clamp(4rem, 2.5rem + 6vw, 8rem);
+
+  /* Layout */
+  --measure: 36rem;
+  --container: 74rem;
+  --gutter: clamp(1rem, 0.5rem + 3vw, 2.5rem);
+  --header-h: 4rem;
+
+  /* Shape and depth */
+  --radius-sm: 0.5rem;
+  --radius: 0.875rem;
+  --radius-lg: 1.5rem;
+  --shadow-card: 0 1px 2px rgb(20 32 27 / 0.06), 0 8px 24px -12px rgb(20 32 27 / 0.18);
+  --shadow-phone: 0 2px 4px rgb(10 42 32 / 0.12), 0 30px 60px -20px rgb(10 42 32 / 0.45);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur: 220ms;
+  --dur-slow: 700ms;
+
+  --focus: 0 0 0 3px var(--paper), 0 0 0 5px var(--forest-700);
+}
