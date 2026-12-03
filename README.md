@@ -37,14 +37,10 @@ Then open http://localhost:5180.
 
 ## Deploy to Firebase Hosting
 
-You need the Firebase CLI (`npm install -g firebase-tools`) and a Firebase project.
+Live at https://befiqrr-concept.web.app. The project ID is set in `.firebaserc`, so with the Firebase CLI (`npm install -g firebase-tools`) and access to the project:
 
 ```bash
 firebase login
-```
-
-```bash
-firebase use --add
 ```
 
 ```bash
