@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free portfolio review | Befiqrr (redesign concept)</title>
+  <meta name="description" content="Upload your CAS statement and get a free, one-to-one review of your mutual fund portfolio from Befiqrr, an AMFI-registered distributor in Bengaluru.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0e3b2e">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&display=swap">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/site.css">
+  <script type="module" src="js/site.js"></script>
+  <script type="module" src="js/review.js"></script>
+</head>
+<body>
+  <svg width="0" height="0" class="sprite" aria-hidden="true">
+    <symbol id="mark" viewBox="0 0 32 32">
+      <rect x="3" y="18" width="6" height="11" rx="2"/>
+      <rect x="13" y="11" width="6" height="18" rx="2"/>
+      <rect x="23" y="3" width="6" height="26" rx="2" class="mark-lead"/>
+    </symbol>
+  </svg>
+
+  <a class="skip" href="#main">Skip to content</a>
+
+  <p class="concept-note">
+    Redesign concept by Askhalan. Not the official Befiqrr site.
+    <a href="https://www.befiqrr.com" rel="noopener">Visit befiqrr.com</a>
+  </p>
+
+  <header class="site-header" data-header>
+    <div class="container site-header__inner">
+      <a class="brand" href="./" aria-label="Befiqrr, home">
+        <svg class="brand__mark"><use href="#mark"/></svg>
+        <span class="brand__word">befiqrr</span>
+      </a>
+
+      <nav class="nav" id="site-nav" aria-label="Main">
+        <ul class="nav__list">
+          <li><a href="./#how">How it works</a></li>
+          <li><a href="review.html" aria-current="page">Free review</a></li>
+          <li><a href="plan.html">Goal planner</a></li>
+          <li><a href="./#who">About</a></li>
+          <li class="nav__login"><a href="https://wealth.befiqrr.com/" rel="noopener">Client login</a></li>
+        </ul>
+      </nav>
+
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-toggle>
+        <span class="menu-toggle__bars" aria-hidden="true"></span>
+        <span class="visually-hidden">Menu</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow">Free portfolio review</p>
+        <h1 class="page-hero__title">A second opinion on what you already own.</h1>
+        <p class="page-hero__lede">Send us your CAS statement. A person at Befiqrr reads it, then calls you to go through what they found. It costs nothing, and you don't have to move anything.</p>
+      </div>
+    </section>
+
+    <section class="section section--flush" aria-label="Request a review">
+      <div class="container split split--form-first">
+        <div class="stack">
+          <div class="stack-sm">
+            <h2 class="subhead">What you'll find out</h2>
+            <ul class="checklist">
+              <li>How your money splits across equity, debt and hybrid funds, and whether that suits your age and goals</li>
+              <li>Funds that hold the same companies, so you're paying for diversification you don't have</li>
+              <li>Whether each goal's timeline matches the risk in the funds behind it</li>
+              <li>Plain next steps, even if the answer is to leave things as they are</li>
+            </ul>
+          </div>
+
+          <div class="stack-sm">
+            <h2 class="subhead">Getting your CAS statement</h2>
+            <p class="section-lede">It's free, takes a few minutes, and arrives as a password-protected PDF in your email. Any one of these will do:</p>
+            <ul class="sources">
+              <li><strong>MF Central</strong> Covers funds serviced by both CAMS and KFintech.</li>
+              <li><strong>CAMS</strong> Ask for the consolidated statement, not one fund house.</li>
+              <li><strong>KFintech</strong> Same statement, a different registrar's site.</li>
+            </ul>
+            <p class="fine">Don't have it yet? Send the form without it. We'll help you download it on the call.</p>
+          </div>
+        </div>
+
+        <div class="panel">
+          <form class="form" novalidate data-review-form>
+            <div class="field">
+              <label for="r-name">Your name</label>
+              <input class="input" id="r-name" name="name" type="text" autocomplete="name" required aria-describedby="r-name-error">
+              <p class="field__error" id="r-name-error"></p>
+            </div>
+
+            <div class="form__row">
+              <div class="field">
+                <label for="r-phone">Mobile number</label>
+                <div class="prefix-input">
+                  <span aria-hidden="true">+91</span>
+                  <input class="input" id="r-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="10" required aria-describedby="r-phone-error">
+                </div>
+                <p class="field__error" id="r-phone-error"></p>
+              </div>
+              <div class="field">
+                <label for="r-email">Email</label>
+                <input class="input" id="r-email" name="email" type="email" autocomplete="email" required aria-describedby="r-email-error">
+                <p class="field__error" id="r-email-error"></p>
+              </div>
+            </div>
+
+            <div class="field">
+              <p class="field__label" id="r-cas-label">CAS statement <span class="field__hint">(optional, PDF)</span></p>
+              <div class="drop" data-drop>
+                <input id="r-cas" name="cas" type="file" accept="application/pdf,.pdf" aria-labelledby="r-cas-label r-cas-help" aria-describedby="r-cas-error">
+                <p class="drop__title" id="r-cas-help">Drop the PDF here or <u>choose a file</u></p>
+                <p class="field__hint">Keep the password. We'll ask for it on the call, never by email.</p>
+                <p class="drop__file" data-drop-file></p>
+              </div>
+              <p class="field__error" id="r-cas-error"></p>
+            </div>
+
+            <div class="field">
+              <label for="r-time">Best time to call</label>
+              <select class="input" id="r-time" name="time">
+                <option>Morning, 9:30 to 12</option>
+                <option>Afternoon, 12 to 4</option>
+                <option>Evening, 4 to 6:30</option>
+              </select>
+            </div>
+
+            <label class="check">
+              <input type="checkbox" name="consent" required aria-describedby="r-consent-error">
+              <span>Befiqrr can contact me about this review and use my statement only for it.</span>
+            </label>
+            <p class="field__error" id="r-consent-error"></p>
+
+            <button class="btn btn--primary" type="submit">Request my free review</button>
+          </form>
+
+          <div class="notice" tabindex="-1" hidden data-review-done>
+            <p class="notice__title">Thanks, <span data-review-name></span>. That's everything we need.</p>
+            <p>This is a design concept, so nothing was sent. On the live site, someone from Befiqrr would call you at the time you picked.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__grid">
+      <div class="site-footer__brand">
+        <a class="brand brand--on-dark" href="./" aria-label="Befiqrr, home">
+          <svg class="brand__mark"><use href="#mark"/></svg>
+          <span class="brand__word">befiqrr</span>
+        </a>
+        <p>Plan better. Stay befiqr.</p>
+      </div>
+      <nav class="site-footer__nav" aria-label="Footer">
+        <h2 class="site-footer__heading">Invest</h2>
+        <ul>
+          <li><a href="review.html">Free portfolio review</a></li>
+          <li><a href="plan.html">Goal planner</a></li>
+          <li><a href="https://wealth.befiqrr.com/" rel="noopener">Client login</a></li>
+          <li><a href="https://www.befiqrr.com/mutual-fund-distributor-corner" rel="noopener">For distributors</a></li>
+        </ul>
+      </nav>
+      <div class="site-footer__contact">
+        <h2 class="site-footer__heading">Contact</h2>
+        <ul>
+          <li><a href="tel:+918026650860">080 2665 0860</a></li>
+          <li><a href="mailto:support@befiqrr.com">support@befiqrr.com</a></li>
+          <li>Mon to Sat, 9:30 am to 6:30 pm</li>
+        </ul>
+      </div>
+    </div>
+    <div class="container site-footer__legal">
+      <p>Mutual fund investments are subject to market risks. Read all scheme-related documents carefully before investing.</p>
+      <p>Befiqrr is a trademark of Rupendu Nayak Global Finmart LLP. AMFI-registered mutual fund distributor, ARN-358674.</p>
+      <p class="site-footer__concept">This page is an unsolicited redesign concept by Askhalan and is not affiliated with or endorsed by Befiqrr. Content is taken from befiqrr.com for illustration.</p>
+    </div>
+  </footer>
+</body>
+</html>
