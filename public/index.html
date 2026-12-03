@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Befiqrr: mutual funds with a plan and a person (redesign concept)</title>
+  <meta name="description" content="A redesign concept for Befiqrr, an AMFI-registered mutual fund distributor in Bengaluru. Goal-based SIPs, a free portfolio review, and a real person to call.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0e3b2e">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi&text=%E0%A4%AC%E0%A5%87%E0%A4%AB%E0%A4%BC%E0%A4%BF%E0%A4%95%E0%A5%8D%E0%A4%B0&display=swap">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/site.css">
+  <script type="module" src="js/site.js"></script>
+</head>
+<body>
+  <svg width="0" height="0" class="sprite" aria-hidden="true">
+    <symbol id="mark" viewBox="0 0 32 32">
+      <rect x="3" y="18" width="6" height="11" rx="2"/>
+      <rect x="13" y="11" width="6" height="18" rx="2"/>
+      <rect x="23" y="3" width="6" height="26" rx="2" class="mark-lead"/>
+    </symbol>
+  </svg>
+
+  <a class="skip" href="#main">Skip to content</a>
+
+  <p class="concept-note">
+    Redesign concept by Askhalan. Not the official Befiqrr site.
+    <a href="https://www.befiqrr.com" rel="noopener">Visit befiqrr.com</a>
+  </p>
+
+  <header class="site-header" data-header>
+    <div class="container site-header__inner">
+      <a class="brand" href="./" aria-label="Befiqrr, home">
+        <svg class="brand__mark"><use href="#mark"/></svg>
+        <span class="brand__word">befiqrr</span>
+      </a>
+
+      <nav class="nav" id="site-nav" aria-label="Main">
+        <ul class="nav__list">
+          <li><a href="#how">How it works</a></li>
+          <li><a href="review.html">Free review</a></li>
+          <li><a href="plan.html">Goal planner</a></li>
+          <li><a href="#who">About</a></li>
+          <li class="nav__login"><a href="https://wealth.befiqrr.com/" rel="noopener">Client login</a></li>
+        </ul>
+      </nav>
+
+      <a class="btn btn--primary btn--sm site-header__cta" href="review.html">Free review</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-toggle>
+        <span class="menu-toggle__bars" aria-hidden="true"></span>
+        <span class="visually-hidden">Menu</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <p class="eyebrow">AMFI-registered mutual fund distributor, Bengaluru</p>
+          <h1 class="hero__title">Invest with a plan. Then <em>stop worrying</em> about it.</h1>
+          <p class="hero__lede">
+            Put a number and a date on what you're saving for. Befiqrr suggests mutual funds to match,
+            sets up your SIPs, and keeps a real person on call for when markets get loud.
+          </p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="review.html">Get a free portfolio review</a>
+            <a class="link-arrow" href="https://wealth.befiqrr.com/" rel="noopener">Start a SIP</a>
+          </div>
+          <ul class="credentials" aria-label="Registration">
+            <li><span>ARN</span> 358674</li>
+            <li><span>EUIN</span> E474932</li>
+            <li><span>Office</span> Jayanagar, Bengaluru</li>
+          </ul>
+        </div>
+
+        <figure class="phone" data-goals>
+          <div class="phone__frame">
+            <div class="phone__screen">
+              <div class="app-bar">
+                <span class="app-bar__title">Your goals</span>
+                <span class="app-bar__avatar" aria-hidden="true">R</span>
+              </div>
+
+              <div class="segmented" role="tablist" aria-label="Example goals">
+                <button type="button" role="tab" id="goal-tab-education" aria-selected="true" aria-controls="goal-panel" data-goal="education">Education</button>
+                <button type="button" role="tab" id="goal-tab-retirement" aria-selected="false" aria-controls="goal-panel" tabindex="-1" data-goal="retirement">Retirement</button>
+                <button type="button" role="tab" id="goal-tab-home" aria-selected="false" aria-controls="goal-panel" tabindex="-1" data-goal="home">Home</button>
+              </div>
+
+              <div class="goal" id="goal-panel" role="tabpanel" aria-labelledby="goal-tab-education" aria-live="polite">
+                <div class="goal__ring">
+                  <svg viewBox="0 0 120 120" aria-hidden="true">
+                    <circle class="goal__track" cx="60" cy="60" r="52"/>
+                    <circle class="goal__fill" cx="60" cy="60" r="52" pathLength="100" data-goal-ring style="--p: 42"/>
+                  </svg>
+                  <p class="goal__pct"><span data-goal-pct>42</span><small>%</small></p>
+                </div>
+                <p class="goal__name" data-goal-name>Daughter's college</p>
+                <dl class="goal__facts">
+                  <div><dt>Target</dt><dd data-goal-target>₹25 L</dd></div>
+                  <div><dt>By</dt><dd data-goal-year>2038</dd></div>
+                  <div><dt>Monthly SIP</dt><dd data-goal-sip>₹9,500</dd></div>
+                </dl>
+                <p class="goal__status"><span class="dot" aria-hidden="true"></span> On track</p>
+              </div>
+
+              <ul class="holdings" aria-label="Example holdings">
+                <li><span>Flexi cap fund</span><span>Equity</span></li>
+                <li><span>Balanced advantage fund</span><span>Hybrid</span></li>
+                <li><span>Short duration fund</span><span>Debt</span></li>
+              </ul>
+            </div>
+          </div>
+          <figcaption>An illustration of goal tracking. Not real data.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="meaning" aria-labelledby="meaning-title">
+      <div class="container meaning__inner">
+        <p class="meaning__word" lang="hi">बेफ़िक्र</p>
+        <div>
+          <h2 class="meaning__title" id="meaning-title"><span class="meaning__roman">befikr</span>, adjective: free of worry.</h2>
+          <p>
+            That's the whole idea. Not the hottest fund of the month, and not a promise about returns.
+            A plan you understand, money that's working towards something specific, and someone who
+            picks up the phone.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section starts" aria-labelledby="starts-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">Where you're starting from</p>
+          <h2 class="section-title" id="starts-title">Most people come to us with one of three problems.</h2>
+        </header>
+
+        <ol class="starts__list">
+          <li class="start">
+            <p class="start__num" aria-hidden="true">01</p>
+            <h3 class="start__title">“I invest on an app, but it's a pile of SIPs.”</h3>
+            <p class="start__body">We look at everything you hold, find the funds that overlap and the gaps between them, and tie what's left to a goal.</p>
+            <a class="link-arrow" href="review.html">Get a free review</a>
+          </li>
+          <li class="start">
+            <p class="start__num" aria-hidden="true">02</p>
+            <h3 class="start__title">“My savings are just sitting in the bank.”</h3>
+            <p class="start__body">Start with a small monthly SIP you won't miss. See what a steady amount could grow into over ten or twenty years.</p>
+            <a class="link-arrow" href="plan.html">Try the SIP calculator</a>
+          </li>
+          <li class="start">
+            <p class="start__num" aria-hidden="true">03</p>
+            <h3 class="start__title">“I'm saving for something big.”</h3>
+            <p class="start__body">A child's education, retirement, a home. Work backwards from the amount and the year to the monthly figure that gets you there.</p>
+            <a class="link-arrow" href="plan.html#goal">Plan a goal</a>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section how" id="how" aria-labelledby="how-title">
+      <div class="container how__grid">
+        <header class="section-head">
+          <p class="eyebrow">How it works</p>
+          <h2 class="section-title" id="how-title">Three steps, and you only have to do the first one.</h2>
+          <a class="btn btn--quiet" href="review.html">Book a free call</a>
+        </header>
+
+        <ol class="steps">
+          <li class="step">
+            <h3 class="step__title">Talk to us</h3>
+            <p>By phone, on WhatsApp or at the office in Jayanagar. Tell us what you're saving for and what you already hold.</p>
+          </li>
+          <li class="step">
+            <h3 class="step__title">Get a plan you can read</h3>
+            <p>Each goal gets an amount, a year, the funds for it and the reason they fit. One page, no jargon.</p>
+          </li>
+          <li class="step">
+            <h3 class="step__title">Invest and check in</h3>
+            <p>Your SIPs run in the Befiqrr app. When life changes, a new job, a child, a market drop, you call the same people.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="review-band" aria-labelledby="review-title">
+      <div class="container review-band__grid">
+        <div>
+          <p class="eyebrow eyebrow--on-dark">Already investing?</p>
+          <h2 class="section-title" id="review-title">Get a second look at your portfolio. Free.</h2>
+          <p class="review-band__lede">Upload your CAS statement, the one PDF that lists every mutual fund you own. A person, not a script, goes through it with you.</p>
+          <a class="btn btn--light" href="review.html">Start your free review</a>
+        </div>
+        <ul class="checklist checklist--on-dark">
+          <li>How your money splits across equity, debt and hybrid funds</li>
+          <li>Funds that hold the same stocks, so you're less diversified than you think</li>
+          <li>Whether the risk you're taking fits each goal's timeline</li>
+          <li>A one-to-one call to go through it, with no obligation to switch</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section quick-calc" aria-labelledby="calc-title">
+      <div class="container quick-calc__grid">
+        <header class="section-head">
+          <p class="eyebrow">SIP calculator</p>
+          <h2 class="section-title" id="calc-title">What could a steady monthly amount become?</h2>
+          <p class="section-lede">Move the sliders. The figure assumes 12% a year, which is an illustration, not a forecast. Real returns go up and down, and can be negative.</p>
+          <a class="link-arrow" href="plan.html">Open the full goal planner</a>
+        </header>
+
+        <form class="calc-card" data-quick-calc>
+          <div class="field-range">
+            <label for="qc-amount">Monthly SIP</label>
+            <output for="qc-amount" data-out="amount">₹10,000</output>
+            <input type="range" id="qc-amount" name="amount" min="500" max="100000" step="500" value="10000">
+          </div>
+          <div class="field-range">
+            <label for="qc-years">For</label>
+            <output for="qc-years" data-out="years">15 years</output>
+            <input type="range" id="qc-years" name="years" min="1" max="40" step="1" value="15">
+          </div>
+          <div class="calc-card__result">
+            <p>Estimated value</p>
+            <p class="calc-card__big" data-out="value" aria-live="polite">₹50.5 L</p>
+            <p class="calc-card__small">You'd put in <span data-out="invested">₹18 L</span></p>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="section app" aria-labelledby="app-title">
+      <div class="container app__grid">
+        <div>
+          <p class="eyebrow">The Befiqrr app</p>
+          <h2 class="section-title" id="app-title">Your plan, in your pocket.</h2>
+          <p class="section-lede">Track your investments and start new SIPs from your phone, on iPhone or Android. When you'd rather talk it through, the same people are a phone call away.</p>
+          <div class="stores">
+            <a class="store" href="https://apps.apple.com/in/app/befiqrr/id6786592590" rel="noopener">
+              <span class="store__small">Download on the</span> App Store
+            </a>
+            <a class="store" href="https://play.google.com/store/apps/details?id=com.befiqrr.ondcapp" rel="noopener">
+              <span class="store__small">Get it on</span> Google Play
+            </a>
+          </div>
+        </div>
+
+        <div class="loan">
+          <h3 class="loan__title">Need cash without selling your funds?</h3>
+          <p>Borrow against eligible mutual funds instead of redeeming them, so your money stays invested while you cover the expense.</p>
+          <a class="link-arrow" href="https://wealth.befiqrr.com/" rel="noopener">Check your eligibility</a>
+          <p class="fine">Subject to lender eligibility and approval. Loan amount, interest rate and tenure depend on the lender's policies.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section who" id="who" aria-labelledby="who-title">
+      <div class="container who__grid">
+        <header class="section-head">
+          <p class="eyebrow">Who you're dealing with</p>
+          <h2 class="section-title" id="who-title">No small print you have to go looking for.</h2>
+          <p class="section-lede">You're trusting someone with your savings. Here's exactly who that is, where to find them and how they're paid.</p>
+        </header>
+
+        <dl class="ledger">
+          <div><dt>Registered as</dt><dd>AMFI-registered mutual fund distributor<br>ARN-358674, EUIN E474932</dd></div>
+          <div><dt>Company</dt><dd>Befiqrr is a trademark of Rupendu Nayak Global Finmart LLP</dd></div>
+          <div><dt>Office</dt><dd>Second floor, NVR Plaza, 29th C Cross, 4th Block, Jayanagar, Bengaluru 560011</dd></div>
+          <div><dt>Hours</dt><dd>Monday to Saturday, 9:30 am to 6:30 pm</dd></div>
+          <div><dt>How we're paid</dt><dd>Fund houses pay distributors a commission on regular plans, built into the fund's expense ratio. Ask us what it is on any fund we suggest.</dd></div>
+          <div><dt>Complaints</dt><dd><a href="mailto:grievance@befiqrr.com">grievance@befiqrr.com</a>, answered within 7 working days</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section faq" aria-labelledby="faq-title">
+      <div class="container faq__grid">
+        <h2 class="section-title" id="faq-title">Questions people ask first</h2>
+        <div class="faq__list">
+          <details>
+            <summary>Does Befiqrr hold my money?</summary>
+            <p>No. You invest with the fund house, and the units are held in your name. Befiqrr arranges the transaction and helps you plan; it never holds your money.</p>
+          </details>
+          <details>
+            <summary>What does the portfolio review cost?</summary>
+            <p>Nothing, and you don't have to move your investments to Befiqrr afterwards.</p>
+          </details>
+          <details>
+            <summary>What's a CAS statement and where do I get it?</summary>
+            <p>A Consolidated Account Statement lists every mutual fund you hold, across all fund houses. You can download it free from CAMS, KFintech or MF Central in a few minutes.</p>
+          </details>
+          <details>
+            <summary>Can I stop a SIP whenever I want?</summary>
+            <p>Usually, yes. You can pause or stop most SIPs at any time. Tax-saving ELSS funds lock each instalment in for three years, so those units can't be sold early.</p>
+          </details>
+          <details>
+            <summary>Do you guarantee returns?</summary>
+            <p>No one honestly can. Mutual fund returns depend on the market. What a plan does is match the risk you take to how long you have.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing" aria-labelledby="closing-title">
+      <div class="container closing__inner">
+        <h2 class="closing__title" id="closing-title">Start with a free review. Decide the rest later.</h2>
+        <div class="closing__actions">
+          <a class="btn btn--primary" href="review.html">Get a free portfolio review</a>
+          <a class="link-arrow" href="tel:+918026650860">Or call 080 2665 0860</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__grid">
+      <div class="site-footer__brand">
+        <a class="brand brand--on-dark" href="./" aria-label="Befiqrr, home">
+          <svg class="brand__mark"><use href="#mark"/></svg>
+          <span class="brand__word">befiqrr</span>
+        </a>
+        <p>Plan better. Stay befiqr.</p>
+      </div>
+      <nav class="site-footer__nav" aria-label="Footer">
+        <h2 class="site-footer__heading">Invest</h2>
+        <ul>
+          <li><a href="review.html">Free portfolio review</a></li>
+          <li><a href="plan.html">Goal planner</a></li>
+          <li><a href="https://wealth.befiqrr.com/" rel="noopener">Client login</a></li>
+          <li><a href="https://www.befiqrr.com/mutual-fund-distributor-corner" rel="noopener">For distributors</a></li>
+        </ul>
+      </nav>
+      <div class="site-footer__contact">
+        <h2 class="site-footer__heading">Contact</h2>
+        <ul>
+          <li><a href="tel:+918026650860">080 2665 0860</a></li>
+          <li><a href="mailto:support@befiqrr.com">support@befiqrr.com</a></li>
+          <li>Mon to Sat, 9:30 am to 6:30 pm</li>
+        </ul>
+      </div>
+    </div>
+    <div class="container site-footer__legal">
+      <p>Mutual fund investments are subject to market risks. Read all scheme-related documents carefully before investing.</p>
+      <p>Befiqrr is a trademark of Rupendu Nayak Global Finmart LLP. AMFI-registered mutual fund distributor, ARN-358674.</p>
+      <p class="site-footer__concept">This page is an unsolicited redesign concept by Askhalan and is not affiliated with or endorsed by Befiqrr. Content is taken from befiqrr.com for illustration.</p>
+    </div>
+  </footer>
+</body>
+</html>
